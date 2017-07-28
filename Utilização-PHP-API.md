@@ -15,7 +15,7 @@
  - BAViClient
     - Utilizada pra representar os serviços prestados pelo servidor, esta classe utiliza objetos do tipo _BAViRequest_ para gerar o conteúdo e enviar todas as mensagens _POST_ geradas pelo usuário ao servidor.
 
-A documentação das funções publicas destas classes pode ser encontrada na seção [Documentação PHP API](../Documentação-PHP-API) da wiki.
+A documentação das funções publicas destas classes pode ser encontrada na seção [Documentação PHP API](https://github.com/ufjf-dcc/MoodleBAVi/wiki/Documenta%C3%A7%C3%A3o-PHP-API) da wiki.
 ## Utilizando
  A utilização da API é simples (idêntica a utilização da versão da API em _Java_). O usuário deve criar um objeto do tipo _BAViRequest_, preenchê-lo com os dados necessários para o requerimento que ele for enviar ao servidor e utilizar um objeto do tipo _BAViClient_ para gerar a mensagem e enviá-la via _POST_ para o servidor.
 
