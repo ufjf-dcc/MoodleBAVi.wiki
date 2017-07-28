@@ -42,6 +42,10 @@ No exemplo, criamos um requerimento na variável `$request` e o preenchemos com 
    - ID para o serviço
 - idmedia
    - ID da mídia 
+- version
+   - Versão da API (usado apenas para controle interno, mas necessário)
+
+__IMPORTANTE__ na versão __php_0.1__ todo as chaves dos campos devem ser escritos com letras minúsculas.
 
 Então colocamos qualquer _metadata_ extra que quisermos (no exemplo, colocamos uma 'keyword')
 
