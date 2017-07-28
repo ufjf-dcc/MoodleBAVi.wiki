@@ -5,7 +5,7 @@ Exemplo de como utilizar a API, assim como preparar o servidor para rodá-la pod
 ## Classe _BAViRequest_
 Representação de um requerimento ao servidor.
 
-__Campos__
+__Campos Privados__
  - $JSON
    - Array com os campos necessários para a criaação do objeto JSON enviado ao servidor BAVi.
  - $MetaData
@@ -27,3 +27,41 @@ __Funções Publicas__
    - Realiza um _"echo"_ com todos os campos do array MetaData, acompanhados de suas chaves
  - generateJason()
    - Retorna um JSON formado pelos campos dos arrays MetaData e JSON
+## Classe _BAViClient_
+Representação de um client do serviço BAVi.
+
+__Campos Privados__
+ - $restUrl
+   -Campo que armazena o resto da URL para acessar o serviços do servidor.
+
+__Funções Publicas__
+ - request($req)
+   - Retorna o status do requerimento enviado ao servidor em forma de um JSON (se o mesmo esta pronto, ainda em execução ou se o requerimento não existe no servidor). É necessário que o requerimento passado tenha sido usado em uma função `send` bem sucedida.
+      - $req = objeto do tipo _BAViRequest_
+ - send(&$req, $actions, $response)
+   - Envia um requerimento junto da ação que o servidor deve fazer sobre ele.
+      - &$req = objeto do tipo _BAViRequest_, passado por referencia
+      - $actions = uma das constantes utilizadas na API
+      - $response = valor boolean, representando se o servidor deve retornar a mensagem
+ - sendCallback(&$req, $actions, $destiny)
+   - Idem a send, porém o retorno é enviado ao servidor destino indicado.
+      - &$req = objeto do tipo _BAViRequest_, passado por referencia
+      - $actions = uma das constantes utilizadas na API
+      - $destiny = url do servidor de destino.
+## Constantes definidas pela API
+### Utilizadas em funções publicas
+- TRANSCRIPTION
+  - Usada nas funções `send` e `sendCallback` para dizer ao servidor para apenas transcrever o áudio.
+- ANNOTATION
+  - Usada nas funções `send` e `sendCallback` para dizer ao servidor para apenas fazer notações semânticas.
+- TRANSCRIPTION_AND_ANNOTATION
+  - Usada nas funções `send` e `sendCallback` para dizer ao servidor para transcrever o áudio e fazer notações semânticas.
+- ANNOTATION_AND_RECOMMENDATION
+  - Usada nas funções `send` e `sendCallback` para dizer ao servidor para apenas fazer notações semânticas e recomendações.
+- TRANSCRIPTION_ANNOTATION_AND_RECOMMENDATION
+  - Usada nas funções `send` e `sendCallback` para dizer ao servidor para fazer todas as ações descritas acima
+### Utilizadas em funções privadas
+- SERVER_TRANSCRIPTION
+- SERVER_ANNOTATION
+- SERVER_RECOMMENDATION
+- SERVER_CHECKFINISH
