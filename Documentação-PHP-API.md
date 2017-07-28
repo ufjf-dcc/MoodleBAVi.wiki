@@ -1,7 +1,7 @@
 # Documentação PHP API
 __Versão:__ php_0.1
 
-Exemplo de como utilizar a API, assim como preparar o servidor para rodá-la podem ser encontrados [aqui](../Utilização-PHP-API).
+Exemplo de como utilizar a API, assim como preparar o servidor para rodá-la podem ser encontrados [aqui](https://github.com/ufjf-dcc/MoodleBAVi/wiki/Utiliza%C3%A7%C3%A3o-PHP-API).
 ## Classe _BAViRequest_
 Representação de um requerimento ao servidor.
 
