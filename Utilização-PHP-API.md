@@ -11,7 +11,7 @@
 
  Temos 2 classes:
  - BAViRequest
-    - Utilizada para representar requerimentos feitos ao servidor, esta classe armazena todos os dados do _JSON_ utilizado nos processos de _POST_, além de também armazenar o _ID_ do processo requerido ao servidor após uma ação de requerimento bem sucedida.
+    - Utilizada para representar requerimentos feitos ao servidor, esta classe armazena todos os dados do _JSON_ utilizados nos processos de _POST_, além de também armazenar o _ID_ do processo requerido ao servidor após uma ação de requerimento bem sucedida.
  - BAViClient
     - Utilizada pra representar os serviços prestados pelo servidor, esta classe utiliza objetos do tipo _BAViRequest_ para gerar o conteúdo e enviar todas as mensagens _POST_ geradas pelo usuário ao servidor.
 
