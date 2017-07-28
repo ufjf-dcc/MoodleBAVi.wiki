@@ -25,9 +25,24 @@ $request->put("idservice", "VideoTeste");
 $request->put("idmedia", "videoaula@RNP");
 $request->put("version", "php_0.1");
 $request->addMetadata("keyword", "noticia");
-$apiTest = new BAViClient("http://127.0.0.1:8080/");
-$resultJSON = $apiTest->send($test,TRANSCRIPTION_ANNOTATION_AND_RECOMMENDATION, false);
+$api= new BAViClient("http://127.0.0.1:8080/");
+$resultJSON = $api->send($test,TRANSCRIPTION_ANNOTATION_AND_RECOMMENDATION, false);
 
 $apiTest->request($test);
 
 ```
+No exemplo, criamos um requerimento na variável `$request` e o preenchemos com os dados necessários para a criação do requerimento utilizando o a função `put`:
+- content
+   - URL para o vídeo
+- idservice
+   - ID para o serviço
+- idmedia
+   - ID da mídia 
+
+Então colocamos qualquer _metadata_ extra que quisermos (no exemplo, colocamos uma 'keyword')
+
+Uma vez que tenhamos configurado o requerimento, criamos o objeto `$api` e passamos como parâmetro para o seu construtor o endereço do servidor do serviço do BAVi.
+
+Com o objeto `$api` nós podemos passar e receber mensagens do servidor.
+
+No exemplo enviamos o requerimento de um serviço ao servidor utilizando a função `send` e verificamos se o serviço requerido já esta pronto com a função `request`
