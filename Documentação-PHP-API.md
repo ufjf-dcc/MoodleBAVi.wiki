@@ -1,4 +1,4 @@
-# Documentação PHP API
+
 __Versão Atual:__ php_0.1
 
 Exemplo de como utilizar a API, assim como preparar o servidor para rodá-la podem ser encontrados [aqui](https://github.com/ufjf-dcc/MoodleBAVi/wiki/Utiliza%C3%A7%C3%A3o-PHP-API).
@@ -7,7 +7,7 @@ Representação de um requerimento ao servidor.
 
 __Campos Privados__
  - $JSON
-   - Array com os campos necessários para a criaação do objeto JSON enviado ao servidor BAVi.
+   - Array com os campos necessários para a criação do objeto JSON enviado ao servidor BAVi.
  - $MetaData
    - Array com campos extras para a criação do objeto JSON enviado ao servidor BAVi.
 
