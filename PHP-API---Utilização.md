@@ -14,6 +14,8 @@
     - Utilizada para representar requerimentos feitos ao servidor, esta classe armazena todos os dados do _JSON_ utilizado nos processos de _POST_, além de também armazenar o _ID_ do processo requerido ao servidor após uma ação de requerimento bem sucedida.
  - BAViClient
     - Utilizada pra representar os serviços prestados pelo servidor, esta classe utiliza objetos do tipo _BAViRequest_ para gerar o conteúdo e enviar todas as mensagens _POST_ geradas pelo usuário ao servidor.
+
+A documentação das funções publicas destas classes pode ser encontrada na seção [Documentação PHP API](../Documentação-PHP-API) da wiki.
 ## Utilizando
  A utilização da API é simples (idêntica a utilização da versão da API em _Java_). O usuário deve criar um objeto do tipo _BAViRequest_, preenchê-lo com os dados necessários para o requerimento que ele for enviar ao servidor e utilizar um objeto do tipo _BAViClient_ para gerar a mensagem e enviá-la via _POST_ para o servidor.
 
@@ -25,10 +27,12 @@ $request->put("idservice", "VideoTeste");
 $request->put("idmedia", "videoaula@RNP");
 $request->put("version", "php_0.1");
 $request->addMetadata("keyword", "noticia");
-$api= new BAViClient("http://127.0.0.1:8080/");
-$resultJSON = $api->send($test,TRANSCRIPTION_ANNOTATION_AND_RECOMMENDATION, false);
 
-$apiTest->request($test);
+$api= new BAViClient("http://127.0.0.1:8080/");
+
+$sendResult = $api->send($test,TRANSCRIPTION_ANNOTATION_AND_RECOMMENDATION, false);
+
+$requestResult = $apiTest->request($test);
 
 ```
 No exemplo, criamos um requerimento na variável `$request` e o preenchemos com os dados necessários para a criação do requerimento utilizando o a função `put`:
@@ -46,3 +50,5 @@ Uma vez que tenhamos configurado o requerimento, criamos o objeto `$api` e passa
 Com o objeto `$api` nós podemos passar e receber mensagens do servidor.
 
 No exemplo enviamos o requerimento de um serviço ao servidor utilizando a função `send` e verificamos se o serviço requerido já esta pronto com a função `request`
+
+As variáveis `$sendResult ` e `$requestResult ` representam o retorno do servidor (um JSON, que pode ser transformado em um array utilizando `json_decode($sendResult ,true)` e `json_decode($requestResult ,true)`).
