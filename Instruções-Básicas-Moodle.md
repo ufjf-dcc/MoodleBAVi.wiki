@@ -14,3 +14,9 @@ Vale lembrar que se você esquecer de instalar alguma extensão do PHP,  a insta
 - Um diretório para armazenamento dos dados de usuários, backups, etc, conhecido como "moodledata"
 Para o Moodle enviar emails é necessário um servidor SMTP (por exemplo, o Postfix)
 
+## Problemas de instação moodle
+
+Umas dos problemas mais comuns de instalação do moodle no linux é o de da permissão(leitura, gravação e escrita) ao seguintes diretórios: /var/html/www/, /var/html/www/moodle/mod ,  /var/html/www/moodle/blocks, /var/html/www/moodle, /var/www/moodledata.
+ 
+Para maior entendimento de como funciona as permissões no linux: ![Tabela de Permissão Linux](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/Representacao_permissao.png)
+
