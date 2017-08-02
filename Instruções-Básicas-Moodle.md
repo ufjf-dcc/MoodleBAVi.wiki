@@ -20,3 +20,12 @@ Umas dos problemas mais comuns de instalação do moodle no linux é o de da per
  
 Para maior entendimento de como funciona as permissões no linux: ![Tabela de Permissão Linux](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/Representacao_permissao.png)
 
+ 
+- Uns dos problemas da instalação do Moodle é quando os requisitos mínimos não são atendidos de acordo com cada versão. Abaixo uns exemplos: ![Erro de PHP](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/erro_php.png)
+
+![Falta de extensão php](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/bdservidor.png)
+
+Por falta de permissão de escrita e gravação pode gerar os erros:
+![arquivo que falta no moodle](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/config.png)
+
+https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/restauracao1.png
