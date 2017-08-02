@@ -28,4 +28,5 @@ Para maior entendimento de como funciona as permissões no linux: ![Tabela de Pe
 Por falta de permissão de escrita e gravação pode gerar os erros:
 ![arquivo que falta no moodle](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/config.png)
 
-https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/restauracao1.png
+![arquivo que falta no moodle](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/restauracao1.png
+)
