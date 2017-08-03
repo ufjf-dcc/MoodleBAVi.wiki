@@ -71,6 +71,15 @@ maiores informações, Fonte :[Activity Module Moodle](https://docs.moodle.org/d
    * Para criar este arquivo, veja a documentação sobre o XMLDB Editor.
    * É recomendável que o módulo tenha pelo menos uma tabela com o mesmo nome, com os campos "id", "name" e "course".
 
+- db/upgrade.php
+  * Este arquivo trata da atualização do módulo.
+
+  Para atualizar seu módulo é necessário:
+  * Alterar o "db/install.xml" para que novas instalações tenham a nova estrutura
+  * Adicionar as instruções de atualização no arquivo "db/upgrade.php"
+  * Atualizar o número da versão do módulo no arquivo "version.php"
+
+
 
 
 
