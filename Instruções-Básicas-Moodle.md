@@ -49,5 +49,17 @@ Abaixo mais detalhes da variedade de Plugins existentes disponível no Moodle :
 ![Plugin 4](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/plugin4.png)
 ![Plugin 5](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/plugin5.png)
 
+## Estrutura do Módulo 
+
+A representação da estrutura do módulo é a seguinte:
+https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/estrutura_modulo.jpg
+
+ - Diretório backup
+
+No diretório de backup ficam os arquivos responsáveis por salvar os dados do seu módulo durante o backup e restaurá-los durante a restauração. O Moodle oferece uma API de Backup e uma API de Restore. 
+
+
+ 
+
 
 
