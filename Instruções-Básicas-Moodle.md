@@ -55,8 +55,12 @@ A representação da estrutura do módulo é a seguinte:
 https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/estrutura_modulo.jpg
 
  - Diretório backup
+   * No diretório de backup ficam os arquivos responsáveis por salvar os dados do seu módulo durante o backup e restaurá-los durante a restauração. O Moodle oferece uma API de Backup e uma API de Restore.
 
-No diretório de backup ficam os arquivos responsáveis por salvar os dados do seu módulo durante o backup e restaurá-los durante a restauração. O Moodle oferece uma API de Backup e uma API de Restore. 
+ - db/access.php
+  * Este arquivo define as capabilities criadas pelo módulo. Pelo menos uma capability é necessária: "addinstance".
+
+ 
 
 
  
