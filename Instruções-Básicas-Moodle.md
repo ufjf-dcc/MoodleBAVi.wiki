@@ -44,15 +44,21 @@ Todo módulo ou bloco é um plugin. O Moodle é composto por uma grande variedad
 Módulo de atividade = um tipo específico de plugin para adicionar uma nova atividade a um curso (por exemplo, fórum, teste, atribuição), em vez de, por exemplo, adicionar um novo tipo de inscrição (inscrição) ou tipo de pergunta do questionário (qtype) ou bloquear para Na borda da página (bloco).
 Abaixo mais detalhes da variedade de Plugins existentes disponível no Moodle : 
 ![Plugin 1](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/plugin1%20.png)
+Fonte :[Plugin Types moodle](https://docs.moodle.org/dev/Plugin_types)
 ![Plugin 2](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/plugin2.png)
+Fonte :[Plugin Types moodle](https://docs.moodle.org/dev/Plugin_types)
 ![Plugin 3](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/plugin3.png)
+Fonte :[Plugin Types moodle](https://docs.moodle.org/dev/Plugin_types)
 ![Plugin 4](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/plugin4.png)
+Fonte :[Plugin Types moodle](https://docs.moodle.org/dev/Plugin_types)
 ![Plugin 5](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/plugin5.png)
+Fonte :[Plugin Types moodle](https://docs.moodle.org/dev/Plugin_types)
 
 ## Estrutura do Módulo 
 
-A representação da estrutura do módulo é a seguinte:
-https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/estrutura_modulo.jpg
+![Estrutura Módulo](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/estrutura_modulo.jpg)
+
+maiores informações, Fonte :[Activity Module Moodle](https://docs.moodle.org/dev/Activity_modules)
 
  - Diretório backup
    * No diretório de backup ficam os arquivos responsáveis por salvar os dados do seu módulo durante o backup e restaurá-los durante a restauração. O Moodle oferece uma API de Backup e uma API de Restore.
