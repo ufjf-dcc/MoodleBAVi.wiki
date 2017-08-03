@@ -30,3 +30,24 @@ Por falta de permissão de escrita e gravação pode gerar os erros:
 
 ![arquivo que falta no moodle](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/restauracao1.png
 )
+
+
+## O que cron.php? Para que serve?
+É o script primário do Moodle.O cron auxilia alguns módulos do Moodle a executar tarefas de forma agendada. Por exemplo, o processo cron pode dizer ao Moodle para verificar todos os fóruns de discussão para que ele possa enviar cópias por email dos novos posts para os assinantes daquele fórum.
+## A onde fica o cron.php? Como se executa?
+ Está localizado no diretório admin.
+ Ele não pode se auto-executar. E preciso ativar para executa-lo tanto no navegador quanto no terminal. Para saber como executar tanto no linux, windows e mac acesse : [Cron moodle](https://docs.moodle.org/all/pt_br/Cron)
+
+## Módulo X Bloco
+Todo módulo ou bloco é um plugin. O Moodle é composto por uma grande variedades de plugin das mais diversas funcionalidades.
+ Definição de Plugin = qualquer tipo de código que pode ser 'plugged-in' para estender o Moodle.
+Módulo de atividade = um tipo específico de plugin para adicionar uma nova atividade a um curso (por exemplo, fórum, teste, atribuição), em vez de, por exemplo, adicionar um novo tipo de inscrição (inscrição) ou tipo de pergunta do questionário (qtype) ou bloquear para Na borda da página (bloco).
+Abaixo mais detalhes da variedade de Plugins existentes disponível no Moodle : 
+![Plugin 1](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/plugin1%20.png)
+![Plugin 2](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/plugin2.png)
+![Plugin 3](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/plugin3.png)
+![Plugin 4](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/plugin4.png)
+![Plugin 5](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/plugin5.png)
+
+
+
