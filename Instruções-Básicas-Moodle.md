@@ -79,6 +79,13 @@ maiores informações, Fonte :[Activity Module Moodle](https://docs.moodle.org/d
   * Adicionar as instruções de atualização no arquivo "db/upgrade.php"
   * Atualizar o número da versão do módulo no arquivo "version.php"
 
+ - Diretório "lang"
+Assim como no bloco, este diretório guarda os pacotes de idioma de seu módulo.Cada idioma é um subdiretório ("en", "pt_br", "de", etc.) e dentro de cada diretório deve existir um arquivo com o mesmo nome do módulo (ex. lang/pt_br/certificate.php).
+
+Existem 3 strings que devem ser declaradas: "pluginname", "modulename" e "modulenameplural".
+
+
+
 
 
 
