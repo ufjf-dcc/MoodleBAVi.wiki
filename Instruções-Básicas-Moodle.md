@@ -58,7 +58,15 @@ https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/estrutura_modulo.jp
    * No diretório de backup ficam os arquivos responsáveis por salvar os dados do seu módulo durante o backup e restaurá-los durante a restauração. O Moodle oferece uma API de Backup e uma API de Restore.
 
  - db/access.php
-  * Este arquivo define as capabilities criadas pelo módulo. Pelo menos uma capability é necessária: "addinstance".
+   * Este arquivo define as capabilities criadas pelo módulo. Pelo menos uma capability é necessária: "addinstance".
+
+ - db/install.xml
+   * Este arquivo é utilizado na instalação de seu módulo. Nele estão definidas as tabelas (e campos) que serão criadas pelo módulo. 
+   * Para criar este arquivo, veja a documentação sobre o XMLDB Editor.
+   * É recomendável que o módulo tenha pelo menos uma tabela com o mesmo nome, com os campos "id", "name" e "course".
+
+
+
 
  
 
