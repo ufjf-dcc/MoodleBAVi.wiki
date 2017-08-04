@@ -115,11 +115,16 @@ O terceiro arquivo faltando deve ser adicionado a newmodule / folder. É setting
 
  - version.php
 
+![variáveis de  version.php](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/version1.png)
+
+![Variáveis de version Contunuação](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/version2.png)
+
  - Estrutura Bloco
    * block_simplehtml.php
    * db / access.php
    * Lang / en / block_simplehtml.php
    * version.php
+
 
 
 
@@ -155,6 +160,11 @@ google Drive :
 
 [GOOGLE DRIVE](http://www.iperiusbackup.net/pt-br/como-habilitar-a-api-do-google-drive-e-obter-credenciais-de-cliente/)
 
+
+## Fonte de Pesquisa 
+
+ - [Moodle para desenvolvedores](http://danielneis.github.io/moodleparadesenvolvedores/)
+ - https://moodle.org/?lang=pt_br
 
 
 
