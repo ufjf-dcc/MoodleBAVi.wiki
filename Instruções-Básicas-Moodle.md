@@ -80,9 +80,101 @@ maiores informações, Fonte :[Activity Module Moodle](https://docs.moodle.org/d
   * Atualizar o número da versão do módulo no arquivo "version.php"
 
  - Diretório "lang"
-Assim como no bloco, este diretório guarda os pacotes de idioma de seu módulo.Cada idioma é um subdiretório ("en", "pt_br", "de", etc.) e dentro de cada diretório deve existir um arquivo com o mesmo nome do módulo (ex. lang/pt_br/certificate.php).
+   * Assim como no bloco, este diretório guarda os pacotes de idioma de seu módulo.Cada idioma é um subdiretório ("en", "pt_br", "de", etc.) e dentro de cada diretório deve existir um arquivo com o mesmo nome do módulo (ex. lang/pt_br/certificate.php).
 
-Existem 3 strings que devem ser declaradas: "pluginname", "modulename" e "modulenameplural".
+   * Existem 3 strings que devem ser declaradas: "pluginname", "modulename" e "modulenameplural".
+
+ - Diretório pix
+
+   * Este diretório guarda o ícone que você quer que o Moodle mostre ao lado do nome do seu módulo. O nome do arquivo deve ser "icon.gif" e é mostrado com uma resolução de 16x16. 
+
+ - lib.php
+
+   * Este arquivo é destinado às principais funções do módulo para funcionar integrado com o Moodle. Pelo menos três funções devem ser implementadas pelo módulo.
+
+ - mod_form.php
+
+   * Este arquivo é utilizado para criar e editar as instâncias do seu módulo. Ele contém os elementos presentes no formulário que são necessários para criar/editar uma instância do seu módulo.
+
+ - View.php
+
+   * Quando o Moodle renderiza o curso e gera os links para as atividades, ele faz isto referenciando o arquivo view.php dos módulos e passando como "id" o "course module id".
+
+
+## Arquivos importantes 
+
+Existem cinco arquivos que não estão presentes no pacote newmodule que 90% das vezes você irá adicionar ao seu novo modelo.
+   * Locallib.php->O primeiro é locallib.php já descrito anteriormente.
+   * Access.php->O segundo é access.php que deve ser salvo dentro de newmodule / db / folder.
+Neste arquivo, você adicionará toda a capacidade usada por seu novo modelo e será carregada no horário de instalação ou no tempo de atualização. Para aprender a sintaxe da capacidade, consulte o mesmo arquivo em outros módulos em  : [NEW MODULE]( https://docs.moodle.org/en/Development:NEWMODULE_Adding_capabilities)
+
+ - Settings.php
+O terceiro arquivo faltando deve ser adicionado a newmodule / folder. É settings.php e descreve o formulário. Este formulário armazena configurações gerais para o seu novo modelo no objeto $ CFG do site. Por isso, é altamente recomendável dar às configurações gerais do seu novo modelo com nomes que começam com "newmodule_". Este arquivo é útil quando existe uma configuração que não depende da instância. Ou seja, se o seu novo modelo simula um telefone, você provavelmente salvará seu número de telefone neste formato de local de configuração de novo modelo ao invés de digitá-lo sempre que adicionar uma nova instância do seu novo modelo a um curso.
+
+
+
+ - version.php
+
+ - Estrutura Bloco
+   * block_simplehtml.php
+   * db / access.php
+   * Lang / en / block_simplehtml.php
+   * version.php
+
+
+
+
+
+
+
+
+ - Estrutura Banco de Dados
+![Estrutura Banco Moodle](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/moodle_32_erd.png)
+[Estrutura Banco de Dados](http://www.examulator.com/er/components/index.html)
+
+![Estrutura do curso Moodle](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/imageWiki/Course_modules_database.png)
+
+
+## Debugging
+   * Por padrão, o Moodle não mostra nenhuma mensagem de erro.
+   * As mensagens de depuração destinam-se a ajudar a diagnosticar problemas e / ou ajudar os desenvolvedores do Moodle.
+   * Existe uma opção para escolher se deseja exibir mensagens de erro ou simplesmente gravá-las nos logs do servidor.
+
+## Como integrar Repositório no moodle?
+
+maiores informações... 
+
+Dropbox:
+[DROPBOX](https://www.moodlelivre.com.br/tutoriais-e-dicas/646-como-habilitar-repositorio-dropbox-no-moodle-2-x)
+
+google Drive :
+
+[GOOGLE DRIVE](https://docs.moodle.org/33/en/Google_Apps_Integration)
+
+[GOOGLE DRIVE](https://apps.carleton.edu/moodledocs/docs/gdrive/)
+
+[GOOGLE DRIVE](http://www.iperiusbackup.net/pt-br/como-habilitar-a-api-do-google-drive-e-obter-credenciais-de-cliente/)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
