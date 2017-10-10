@@ -30,7 +30,7 @@ $request->addMetadata("keyword", "noticia");
 
 $api= new BAViClient("http://127.0.0.1:8080/");
 
-$sendResult = $api->send($test,TRANSCRIPTION_ANNOTATION_AND_RECOMMENDATION, false);
+$sendResult = $api->send($request,TRANSCRIPTION_ANNOTATION_AND_RECOMMENDATION, false);
 
 $requestResult = $apiTest->request($test);
 
