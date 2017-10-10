@@ -9,18 +9,21 @@
 ## Estruturação
  Todo o código da API esta contido em apenas 1 [arquivo](https://github.com/ufjf-dcc/MoodleBAVi/blob/master/BAVi_API_v%20php_0_1.php).
 
- Temos 2 classes:
+ Temos 3 classes:
  - BAViRequest
-    - Utilizada para representar requerimentos feitos ao servidor, esta classe armazena todos os dados do _JSON_ utilizados nos processos de _POST_, além de também armazenar o _ID_ do processo requerido ao servidor após uma ação de requerimento bem sucedida.
+    - Utilizada para representar requerimentos de transcrição, anotação semântica e recomendação feitos ao servidor.Esta classe armazena todos os dados do _JSON_ utilizados nos processos de _POST_, além de também armazenar o _ID_ do processo requerido ao servidor após uma ação de requerimento bem sucedida.
+ - BAViQuery
+    - Utilizada para representar requerimentos de busca feitos ao servidor.Esta classe armazena todos os dados do _JSON_ utilizados nos processos de _POST_ enviados ao servidor.
  - BAViClient
     - Utilizada pra representar os serviços prestados pelo servidor, esta classe utiliza objetos do tipo _BAViRequest_ para gerar o conteúdo e enviar todas as mensagens _POST_ geradas pelo usuário ao servidor.
 
 A documentação das funções publicas destas classes pode ser encontrada na seção [Documentação PHP API](https://github.com/ufjf-dcc/MoodleBAVi/wiki/Documenta%C3%A7%C3%A3o-PHP-API) da wiki.
 ## Utilizando
- A utilização da API é simples (idêntica a utilização da versão da API em _Java_). O usuário deve criar um objeto do tipo _BAViRequest_, preenchê-lo com os dados necessários para o requerimento que ele for enviar ao servidor e utilizar um objeto do tipo _BAViClient_ para gerar a mensagem e enviá-la via _POST_ para o servidor.
+ A utilização da API é simples (idêntica a utilização da versão da API em _Java_). O usuário deve criar um objeto do tipo _BAViRequest_ ou _BAViQuery_, preenchê-lo com os dados necessários para o requerimento que ele for enviar ao servidor e utilizar um objeto do tipo _BAViClient_ para gerar a mensagem e enviá-la via _POST_ para o servidor.
 
 __EX__ 
 ```php
+//Enviando um Request
 $request= new BAViRequest;
 $request->put("content", "http://va05-cps.rnp.br/riotransfer/rnp/treinamentos/videoaulas/modulo_3/modulo_3.mp4");
 $request->put("idservice", "VideoTeste");
@@ -33,7 +36,6 @@ $api= new BAViClient("http://127.0.0.1:8080/");
 $sendResult = $api->send($request,TRANSCRIPTION_ANNOTATION_AND_RECOMMENDATION, false);
 
 $requestResult = $apiTest->request($test);
-
 ```
 No exemplo, criamos um requerimento na variável `$request` e o preenchemos com os dados necessários para a criação do requerimento utilizando o a função `put`:
 - content
