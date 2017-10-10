@@ -1,5 +1,5 @@
 # BAVi PHP API
-__Versão Atual:__ php_0.1
+__Versão Atual:__ php_0.2
 
 Exemplo de como utilizar a API, assim como preparar o servidor para rodá-la podem ser encontrados [aqui](https://github.com/ufjf-dcc/MoodleBAVi/wiki/Utiliza%C3%A7%C3%A3o-PHP-API).
 ## Classe _BAViRequest_
@@ -35,6 +35,10 @@ __Campos Privados__
    -Campo que armazena o resto da URL para acessar o serviços do servidor.
 
 __Funções Publicas__
+ - __construct($url,$restServerName)
+   - Função construtora
+      - $url = url para o servidor
+      - $restServerName = nome do servidor rest (presente nas versões >=__php_v0.2__)
  - request($req)
    - Retorna o status do requerimento enviado ao servidor em forma de um JSON (se o mesmo esta pronto, ainda em execução ou se o requerimento não existe no servidor). É necessário que o requerimento passado tenha sido usado em uma função `send` bem sucedida.
       - $req = objeto do tipo _BAViRequest_
@@ -48,6 +52,22 @@ __Funções Publicas__
       - &$req = objeto do tipo _BAViRequest_, passado por referencia
       - $actions = uma das constantes utilizadas na API
       - $destiny = url do servidor de destino.
+## Classe _BAViQuery_
+Representação de uma Busca a ser executada pelo servidor.
+
+__Campos Privados__
+ - $Params
+   -Campo que armazena os parâmetros da busca.
+ - $ReturnSize
+   -Campo que armazena a quantidade máxima de elementos que a busca deve retornar(Não utilizado na versão __php_0.2__)
+
+__Funções Publicas__
+ - put($key,$val)
+   - Adiciona um campo ao array de parâmetos Prams.
+      - $key = chave do campo
+      - $val = valor do campo
+ - generateMessage()
+   - Retorna um JSON formado pelos campos do array Param.
 ## Constantes definidas pela API
 ### Utilizadas em funções publicas
 - TRANSCRIPTION
@@ -60,8 +80,15 @@ __Funções Publicas__
   - Usada nas funções `send` e `sendCallback` para dizer ao servidor para apenas fazer notações semânticas e recomendações.
 - TRANSCRIPTION_ANNOTATION_AND_RECOMMENDATION
   - Usada nas funções `send` e `sendCallback` para dizer ao servidor para fazer todas as ações descritas acima
+- QUERY_VIDEO_ONLY
+  - Usadas na função `query` para especificar o tipo de mídia ser retornada (Não implementado)
+- QUERY_TEXT_ONLY
+  - Usadas na função `query` para especificar o tipo de mídia ser retornada (Não implementado)
+- QUERY_TEXT_AND_VIDEO
+  - Usadas na função `query` para especificar o tipo de mídia ser retornada (Não implementado)
 ### Utilizadas em funções privadas
 - SERVER_TRANSCRIPTION
 - SERVER_ANNOTATION
 - SERVER_RECOMMENDATION
 - SERVER_CHECKFINISH
+- SERVER_QUERY
