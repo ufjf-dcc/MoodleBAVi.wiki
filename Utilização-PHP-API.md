@@ -1,5 +1,6 @@
 # BAVi PHP API
- __Versão Atual__: php_0.1
+ __Versão Atual__: php_0.2
+
 ## Instalação
  A API faz da biblioteca [cURL](https://curl.haxx.se/), que é Utilizada para o processo de envio de mensagens _POST_ ao servidor com os vídeos. É necessário que a mesma esteja corretamente configurada no servidor que for fazer uso da API.
 
@@ -31,7 +32,7 @@ $request->put("idmedia", "videoaula@RNP");
 $request->put("version", "php_0.1");
 $request->addMetadata("keyword", "noticia");
 
-$api= new BAViClient("http://127.0.0.1:8080/");
+$api= new BAViClient("http://127.0.0.1:8080/","ServidorRest");
 
 $sendResult = $api->send($request,TRANSCRIPTION_ANNOTATION_AND_RECOMMENDATION, false);
 
@@ -47,9 +48,7 @@ No exemplo, criamos um requerimento na variável `$request` e o preenchemos com 
 - version
    - Versão da API (usado apenas para controle interno, mas necessário)
 
-__IMPORTANTE__ na versão __php_0.1__ todas as chaves dos campos devem ser escritos com letras minúsculas.
-
-__IMPORTANTE__ na versão __php_0.2__ todas as chaves dos campos devem ser escritos com letras minúsculas.
+__IMPORTANTE__ na versão __php_0.1__ o construtor da classe _BAViClient_ não requer o nome do servidor _Rest_ e utiliza como padrão o nome "_RestServer"_.
 
 Então colocamos qualquer _metadata_ extra que quisermos (no exemplo, colocamos uma 'keyword')
 
@@ -61,7 +60,7 @@ No exemplo enviamos o requerimento de um serviço ao servidor utilizando a funç
 
 As variáveis `$sendResult ` e `$requestResult ` representam o retorno do servidor (um JSON, que pode ser transformado em um array utilizando `json_decode($sendResult ,true)` e `json_decode($requestResult ,true)`).
 
-__EX - Query__ 
+__EX - Query(Ver >= 0.2)__ 
 ```php
 //Enviando uma Query
 $query= new BAViQuery;
@@ -69,7 +68,31 @@ $query->put("content", "rede");
 $query->put("idservice", "Teste");
 $query->put("op", "mediaresource");
 
-$api= new BAViClient("http://127.0.0.1:8080/");
+$api= new BAViClient("http://127.0.0.1:8080/","ServidorRest");
 
 $queryResult = $api->query($query,1);
 ```
+No exemplo, criamos uma busca na variável `$query` e o preenchemos com os dados necessários para a criação do requerimento utilizando o a função `put`:
+- content
+   - Palavra(s) chave
+- idservice
+   - ID para o serviço
+- idmedia(Não utilizado no exemplo)
+   - ID interno de alguma mídia já tratada pelo servidor.
+- op
+   - Tipo de operação de busca; Há diversos tipos diferentes de buscas. Abaixo estão as possíveis operações de busca realizáveis e os campos necessários para executá-las:
+      - resource: idmedia
+      - category: idmedia
+      - transcription: idmedia
+      - allservice: idservice
+      - relateto: idmedia
+      - mediaresource: idservice + content
+      - mediacategory:  idservice +content 
+
+Uma vez que tenhamos configurado o requerimento de busca, criamos o objeto `$api` e passamos como parâmetro para o seu construtor o endereço do servidor do serviço do BAVi.
+
+Com o objeto `$api` nós podemos passar e receber mensagens do servidor.
+
+No exemplo enviamos o requerimento do serviço de busca utilizando a função `query` e armazenamos o resultado na variável `$queryResult`. Note que o valor 1 passado a função não possui funcionalidade na versão atual, e será ignorado.
+
+A variáveis `$queryResult ` representa o retorno do servidor (um JSON, que pode ser transformado em um array utilizando `json_decode($queryResult ,true)`.
