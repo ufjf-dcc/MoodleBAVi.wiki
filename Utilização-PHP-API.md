@@ -21,7 +21,7 @@ A documentação das funções publicas destas classes pode ser encontrada na se
 ## Utilizando
  A utilização da API é simples (idêntica a utilização da versão da API em _Java_). O usuário deve criar um objeto do tipo _BAViRequest_ ou _BAViQuery_, preenchê-lo com os dados necessários para o requerimento que ele for enviar ao servidor e utilizar um objeto do tipo _BAViClient_ para gerar a mensagem e enviá-la via _POST_ para o servidor.
 
-__EX__ 
+__EX - Request__ 
 ```php
 //Enviando um Request
 $request= new BAViRequest;
@@ -60,3 +60,16 @@ Com o objeto `$api` nós podemos passar e receber mensagens do servidor.
 No exemplo enviamos o requerimento de um serviço ao servidor utilizando a função `send` e verificamos se o serviço requerido já esta pronto com a função `request`
 
 As variáveis `$sendResult ` e `$requestResult ` representam o retorno do servidor (um JSON, que pode ser transformado em um array utilizando `json_decode($sendResult ,true)` e `json_decode($requestResult ,true)`).
+
+__EX - Query__ 
+```php
+//Enviando uma Query
+$query= new BAViQuery;
+$query->put("content", "rede");
+$query->put("idservice", "Teste");
+$query->put("op", "mediaresource");
+
+$api= new BAViClient("http://127.0.0.1:8080/");
+
+$queryResult = $api->query($query,1);
+```
