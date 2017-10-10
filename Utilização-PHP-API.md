@@ -46,6 +46,7 @@ No exemplo, criamos um requerimento na variável `$request` e o preenchemos com 
    - Versão da API (usado apenas para controle interno, mas necessário)
 
 __IMPORTANTE__ na versão __php_0.1__ todas as chaves dos campos devem ser escritos com letras minúsculas.
+
 __IMPORTANTE__ na versão __php_0.2__ todas as chaves dos campos devem ser escritos com letras minúsculas.
 
 Então colocamos qualquer _metadata_ extra que quisermos (no exemplo, colocamos uma 'keyword')
