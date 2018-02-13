@@ -95,4 +95,4 @@ Com o objeto `$api` nós podemos passar e receber mensagens do servidor.
 
 No exemplo enviamos o requerimento do serviço de busca utilizando a função `query` e armazenamos o resultado na variável `$queryResult`. Note que o valor 1 passado a função não possui funcionalidade na versão atual, e será ignorado.
 
-A variáveis `$queryResult ` representa o retorno do servidor (um JSON, que pode ser transformado em um array utilizando `json_decode($queryResult ,true)`.
+A variável `$queryResult ` representa o retorno do servidor (um JSON, que pode ser transformado em um array utilizando `json_decode($queryResult ,true)`.
