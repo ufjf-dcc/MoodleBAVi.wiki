@@ -2,7 +2,7 @@
  __Versão Atual__: php_0.2
 
 ## Instalação
- A API faz da biblioteca [cURL](https://curl.haxx.se/), que é Utilizada para o processo de envio de mensagens _POST_ ao servidor com os vídeos. É necessário que a mesma esteja corretamente configurada no servidor que for fazer uso da API.
+ A API faz uso da biblioteca [cURL](https://curl.haxx.se/), que é Utilizada para o processo de envio de mensagens _POST_ ao servidor com os vídeos. É necessário que a mesma esteja corretamente configurada no servidor que for fazer uso da API.
 
  Detalhes de como configurar a biblioteca cURL para PHP podem ser encontrados [aqui](http://php.net/manual/en/book.curl.php).
 
